@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClipShelf</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <p class="eyebrow">Personal Archive</p>
+          <h1>ClipShelf</h1>
+          <p class="subtitle">
+            Lưu mọi thứ bạn copy hoặc ảnh màn hình bạn chụp ngay trên Chrome.
+          </p>
+        </div>
+
+        <section class="panel quick-actions">
+          <h2>Thao tác nhanh</h2>
+          <button id="save-text-btn" class="primary">Lưu text từ clipboard</button>
+          <button id="save-image-btn">Lưu ảnh từ clipboard</button>
+          <button id="capture-screen-btn">Chụp màn hình</button>
+        </section>
+
+        <section class="panel manual-entry">
+          <div class="section-heading">
+            <h2>Ghi chú nhanh</h2>
+            <span>Tự đặt tiêu đề</span>
+          </div>
+          <input id="manual-title" type="text" placeholder="Tiêu đề" maxlength="80" />
+          <textarea
+            id="manual-text"
+            rows="5"
+            placeholder="Dán nội dung hoặc ghi nhanh tại đây..."
+          ></textarea>
+          <button id="save-manual-btn">Lưu ghi chú</button>
+        </section>
+
+        <section class="panel dropzone-panel">
+          <div id="dropzone" class="dropzone">
+            <p>Kéo ảnh vào đây</p>
+            <span>PNG, JPG, WebP đều được</span>
+          </div>
+        </section>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Clipboard Timeline</p>
+            <h2>Kho lưu trữ cá nhân</h2>
+          </div>
+          <div class="toolbar">
+            <input id="search-input" type="search" placeholder="Tìm theo tiêu đề hoặc nội dung..." />
+            <select id="filter-select">
+              <option value="all">Tất cả</option>
+              <option value="text">Text</option>
+              <option value="image">Ảnh</option>
+              <option value="screenshot">Ảnh màn hình</option>
+            </select>
+            <button id="clear-all-btn" class="ghost">Xóa toàn bộ</button>
+          </div>
+        </header>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span>Tổng mục</span>
+            <strong id="stat-total">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Text</span>
+            <strong id="stat-text">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Ảnh</span>
+            <strong id="stat-image">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Ảnh màn hình</span>
+            <strong id="stat-screenshot">0</strong>
+          </article>
+        </section>
+
+        <section id="empty-state" class="empty-state">
+          <h3>Chưa có dữ liệu</h3>
+          <p>Dùng các nút bên trái để lưu clipboard hoặc ảnh chụp màn hình đầu tiên.</p>
+        </section>
+
+        <section id="entries" class="entries"></section>
+      </main>
+    </div>
+
+    <template id="entry-template">
+      <article class="entry-card">
+        <div class="entry-meta">
+          <div>
+            <span class="entry-type"></span>
+            <h3 class="entry-title"></h3>
+          </div>
+          <time class="entry-time"></time>
+        </div>
+
+        <div class="entry-body"></div>
+
+        <div class="entry-actions">
+          <button data-action="copy">Copy lại</button>
+          <button data-action="download">Tải xuống</button>
+          <button data-action="delete" class="danger">Xóa</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
