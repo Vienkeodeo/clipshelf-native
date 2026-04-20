@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ClipShelf Seed</title>
+    <script>
+      localStorage.setItem(
+        "clipshelf_entries_v1",
+        JSON.stringify([
+          {
+            id: "seed-text",
+            type: "text",
+            title: "Ghi chu test",
+            text: "Noi dung clipboard mau de kiem tra hien thi.",
+            image: "",
+            createdAt: "2026-04-20T03:00:00.000Z",
+          },
+          {
+            id: "seed-shot",
+            type: "screenshot",
+            title: "Anh man hinh test",
+            text: "",
+            image:
+              "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9s5qXWwAAAAASUVORK5CYII=",
+            createdAt: "2026-04-20T03:10:00.000Z",
+          },
+        ]),
+      );
+      window.location.replace("./");
+    </script>
+  </head>
+  <body></body>
+</html>
